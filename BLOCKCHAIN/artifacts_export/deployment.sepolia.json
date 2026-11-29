@@ -1,0 +1,13 @@
+{
+  "contractAddress": "0xCEbD911c0491000C288Cf8De8c5120560Cc800a3",
+  "rpcUrl": "https://rpc.sepolia.ethpandaops.io",
+  "chainId": 11155111,
+  "owner": "0x330009Db3b2B76e4757b460A759Ca842c6CE1577",
+  "oracle": "0x926d65Ede7e6C3B6CE3De5ed25aF1fCA8deCEE77",
+  "deploymentTx": "0xa30ea78e33e9c7ffb678d5a7fa2190a9223da669f232f78a3ae1eb6bc8f466cb",
+  "seededCampaignIds": [
+    "C001",
+    "C002",
+    "C004"
+  ]
+}
