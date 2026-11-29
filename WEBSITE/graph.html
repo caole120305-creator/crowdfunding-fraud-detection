@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrowdTrust – Đồ thị ví</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/graph.css">
+</head>
+<body>
+<div class="page u77"><div class="u78">
+<div class="u79"><div class="u4"><div class="u5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7AA7FF" stroke-width="2.2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></div><span class="u80">CROWDTRUST</span></div><nav class="u81"><a href="index.html" class="u82">CHIẾN DỊCH</a><a href="graph.html" class="u83">ĐỒ THỊ VÍ</a><a href="alerts.html" class="u82">CẢNH BÁO</a><a href="simulation.html" class="u82">MÔ PHỎNG</a><a href="api.html" class="u82">API</a></nav><div class="u10"><span class="u84">● Ganache · Local</span><button class="pb">Kết nối MetaMask</button></div></div>
+<div class="g-head">
+<div><div class="m">Trang chủ / Đồ thị ví</div><h1 class="g-title">Đồ thị mạng lưới ví</h1><div id="modeBadge" class="g-mode" hidden></div></div>
+<div class="g-tools">
+<label class="m" for="campaignSelect">Chiến dịch</label>
+<select id="campaignSelect" class="g-select"></select>
+<button id="btnRefresh" class="pb" type="button">Chạy lại phân tích AI</button>
+</div>
+</div>
+
+<div class="g-chips" id="filters" role="group" aria-label="Bộ lọc ví">
+<button type="button" class="chip on" data-filter="all" data-label="Tất cả ví">Tất cả ví</button>
+<button type="button" class="chip" data-filter="suspect" data-label="Chỉ cụm nghi vấn">Chỉ cụm nghi vấn</button>
+<button type="button" class="chip" data-filter="blacklisted" data-label="Ví đen">Ví đen</button>
+<button type="button" class="chip" data-filter="donor" data-label="Ví độc lập">Ví độc lập</button>
+</div>
+
+<div class="g-main">
+<div class="c g-graphcard">
+<div class="g-graphbar">
+<div class="g-legend"><span><i class="g-dot suspect"></i>Ví nghi vấn</span><span><i class="g-dot blacklisted"></i>Ví đen</span><span><i class="g-dot donor"></i>Ví bình thường</span><span><i class="g-dot creator"></i>Chiến dịch</span></div>
+<div class="g-btns"><button id="btnZoomIn" class="sb g-sm" type="button" aria-label="Phóng to">＋</button><button id="btnZoomOut" class="sb g-sm" type="button" aria-label="Thu nhỏ">－</button><button id="btnLayout" class="sb g-sm" type="button">Bố cục: Force</button></div>
+</div>
+<div class="g-canvas"><div id="network" role="img" aria-label="Đồ thị mạng lưới ví của chiến dịch"></div><div id="graphState" class="g-state">Đang tải…</div></div>
+<div class="g-foot m" id="latency"></div>
+</div>
+
+<div class="g-side">
+<div class="c">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="h">Điểm rủi ro</div><span id="riskBadge" class="bd"></span></div>
+<div class="g-score"><span id="riskScore" class="g-score-num">–</span><span class="m" style="font-size:14px">/ 100</span></div>
+<div id="riskNote" class="m" style="font-size:13px"></div>
+<div class="g-stats">
+<div><div class="m">Ví nghi vấn</div><b id="stSuspect">–</b></div>
+<div><div class="m">Số cạnh (edges)</div><b id="stEdges">–</b></div>
+<div><div class="m">Tổng tiền các cạnh</div><b id="stAmount">–</b></div>
+<div><div class="m">Số giao dịch</div><b id="stTx">–</b></div>
+</div>
+<div id="riskTime" class="m"></div>
+</div>
+<div class="c">
+<div class="h">Ví đang chọn</div>
+<div id="selAddr" class="g-addr">–</div>
+<span id="selGroup" class="bd g-gray">–</span>
+<div style="margin-top:8px">
+<div class="g-kv"><span>Tổng tiền gửi đi</span><b id="selOut">–</b></div>
+<div class="g-kv"><span>Tổng tiền nhận</span><b id="selIn">–</b></div>
+<div class="g-kv"><span>Số giao dịch (tx_count)</span><b id="selTx">–</b></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="g-bottom">
+<div class="c">
+<div class="h">Danh sách ví nghi vấn</div>
+<div class="g-th"><span>Ví</span><span>Nhóm</span><span>Gửi đi</span><span>Số tx</span></div>
+<div id="walletRows"></div>
+</div>
+<div class="c">
+<div class="h">Phân bổ nhóm ví</div>
+<div id="groupBars"></div>
+</div>
+</div>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/graph.js"></script>
+</body>
+</html>

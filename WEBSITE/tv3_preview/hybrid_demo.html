@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CrowdTrust | Thu hybrid Donated - AI</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#17213b;background:#f4f7fb}
+*{box-sizing:border-box}body{margin:0}.shell{max-width:1040px;margin:32px auto;padding:0 18px 70px}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:25px;margin:0 0 6px}h2{font-size:17px;margin:0 0 12px}p{line-height:1.5}.muted{color:#58647b}
+.panel{background:white;border:1px solid #e0e6ee;border-radius:13px;padding:20px;margin:15px 0;box-shadow:0 2px 7px #12254908}
+.flex{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+input[type=text]{font:inherit;border:1px solid #bcc6d7;padding:10px 12px;border-radius:8px;width:112px}
+button{border:0;border-radius:8px;background:#174bbb;color:white;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.5}button.secondary{background:#e9eef7;color:#15294b}
+.small{font-size:13px}.badge{display:inline-block;border-radius:20px;background:#eaf5ee;color:#176f43;padding:5px 12px;font-size:13px;font-weight:650}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.tile{border:1px solid #e4e9f1;border-radius:10px;padding:15px}
+.num{font-size:28px;font-weight:750;display:block;margin-top:6px}code{overflow-wrap:anywhere;font-size:12px}
+ul{padding-left:22px}.warn{color:#8d4e0d;background:#fff9e9;border:1px solid #f2dfbd;border-radius:9px;padding:11px 14px}
+.error{color:#a52734}table{width:100%;border-collapse:collapse;font-size:13px;min-width:680px}th,td{padding:10px;border-bottom:1px solid #e8edf5;text-align:left;vertical-align:top}.scroll{overflow-x:auto}
+label{cursor:pointer}a{color:#1853bd}footer{font-size:13px;color:#58647b}
+</style></head><body><div class="shell">
+<header><div><h1>CrowdTrust - Th&#7917; &#273;&#7885;c Donate t&#7915; blockchain v&#224;o AI</h1><div class="muted">Ch&#7871; &#273;&#7897; Hybrid CSV + Donated logs, Hardhat local 31337</div></div><a href="index.html">V&#7873; trang ch&#7911;</a></header>
+<section class="panel"><div class="flex"><label for="cid">Chi&#7871;n d&#7883;ch</label><input id="cid" type="text" maxlength="14" value="C001"><button id="refresh">&#272;&#7885;c ngay</button><label class="small"><input type="checkbox" id="auto" checked> T&#7921; c&#7853;p nh&#7853;t m&#7895;i 12 gi&#226;y</label><span id="state" class="badge">Ch&#432;a k&#7871;t n&#7889;i</span></div><p class="small muted">T&#7921; &#273;&#7885;c khi c&#243; giao d&#7883;ch Donate m&#7899;i; kh&#244;ng t&#7921; ghi &#273;i&#7875;m hay kh&#243;a chi&#7871;n d&#7883;ch.</p></section>
+<section class="panel"><h2>So s&#225;nh &#273;i&#7875;m AI</h2><div class="grid"><div class="tile"><span class="muted">CSV g&#7889;c</span><span class="num" id="before">-</span><span id="beforeInfo" class="small muted">Ch&#432;a c&#243; d&#7919; li&#7879;u</span></div><div class="tile"><span class="muted">CSV + Donate on-chain</span><span class="num" id="after">-</span><span id="afterInfo" class="small muted">Ch&#432;a c&#243; d&#7919; li&#7879;u</span></div><div class="tile"><span class="muted">Contract &#273;ang l&#432;u</span><span class="num" id="chainScore">-</span><span id="chainInfo" class="small muted">Ch&#432;a &#273;&#7885;c</span></div></div><p id="counts" class="small muted"></p></section>
+<section class="panel"><h2>Giao d&#7883;ch Hardhat &#273;&#227; x&#225;c nh&#7853;n</h2><p id="newEvents" class="muted">Ch&#432;a &#273;&#7885;c</p><div class="scroll"><table><thead><tr><th>Block</th><th>V&#237; donate</th><th>ETH test</th><th>Th&#7901;i gian UTC</th><th>Tx hash</th></tr></thead><tbody id="events"><tr><td colspan="5">&#272;ang &#273;&#7885;c...</td></tr></tbody></table></div></section>
+<section class="panel"><h2>H&#7841;n ch&#7871; d&#7919; li&#7879;u</h2><ul id="warnings"><li>&#272;ang ki&#7875;m tra...</li></ul><p class="small muted">Ti&#7873;n Donate &#273;&#227; n&#7857;m tr&#234;n Hardhat, nh&#432;ng &#273;i&#7875;m AI v&#7851;n d&#249;ng d&#7919; li&#7879;u CSV g&#7889;c k&#7871;t h&#7907;p giao d&#7883;ch m&#7899;i. Kh&#244;ng d&#249;ng l&#224;m s&#7889; li&#7879;u &#273;&#225;nh gi&#225; &#273;&#7897; ch&#237;nh x&#225;c.</p></section>
+<section class="panel"><h2>T&#249;y ch&#7885;n g&#7917;i &#273;i&#7875;m HYBRID qua Oracle</h2><p class="warn"><strong>Kh&#244;ng t&#7921; &#273;&#7897;ng ghi.</strong> &#272;i&#7875;m tr&#234;n 80 c&#243; th&#7875; kh&#243;a v&#297;nh vi&#7877;n chi&#7871;n d&#7883;ch. Ch&#7881; th&#7917; khi &#273;&#227; hi&#7875;u r&#245; gi&#7899;i h&#7841;n d&#7919; li&#7879;u. M&#7863;c &#273;&#7883;nh API kh&#244;ng cho ph&#233;p ghi.</p><p><label><input type="checkbox" id="ack"> T&#244;i x&#225;c nh&#7853;n &#273;&#226;y l&#224; &#273;i&#7875;m HYBRID, c&#243; th&#7875; kh&#243;a v&#297;nh vi&#7877;n v&#224; ch&#7845;p nh&#7853;n th&#7917; local</label></p><button id="commit" disabled>Ghi qua Oracle (c&#7847;n b&#7853;t ri&#234;ng)</button><p id="commitMessage" class="small muted">Ch&#432;a cho ph&#233;p ghi.</p></section>
+<footer>Kh&#244;ng g&#7917;i Private Key l&#234;n web. Trang n&#224;y kh&#244;ng &#273;&#7885;c v&#237; MetaMask v&#224; kh&#244;ng &#273;&#7893;i model.joblib.</footer>
+</div><script>
+(() => {
+  'use strict';
+  const BASE = 'http://127.0.0.1:8000';
+  // This script is embedded in the HTML so it does not depend on a separate JS path.
+  const $ = (id) => document.getElementById(id);
+  let latest = null, fetching = false, previousFingerprints = {};
+  const short = (x) => x && x.length > 20 ? x.slice(0, 11) + '...' + x.slice(-7) : x;
+  const info = (id, value) => { $(id).textContent = value; };
+  const errText = (e) => e && e.message ? e.message : String(e);
+  async function parseResponse(r) {
+    let data;
+    try { data = await r.json(); } catch { throw Error('API did not return JSON'); }
+    if (!r.ok) throw Error(typeof data.detail === 'string' ? data.detail : ('HTTP ' + r.status));
+    return data;
+  }
+  function updateButton() {
+    $('commit').disabled = !latest || !latest.onchain_needs_update ||
+      !latest.write_enabled || !$('ack').checked || latest.new_chain_donations < 1;
+    if (!latest) return;
+    if (!latest.write_enabled) info('commitMessage', 'API dang khoa quyen ghi; chi thu doc du lieu.');
+    else if (!latest.onchain_needs_update) info('commitMessage', 'Diem tren contract da khop, hoac campaign khong cho cham lai. Khong gui tx.');
+    else info('commitMessage', 'Chi ghi neu ban tick dong y va bam nut.');
+  }
+  function addTextRow(target, data) {
+    const row = document.createElement('tr');
+    for (const value of data) {
+      const cell = document.createElement('td');
+      const t = document.createElement('code');
+      t.textContent = String(value);
+      cell.appendChild(t);
+      row.appendChild(cell);
+    }
+    target.appendChild(row);
+  }
+  function render(data) {
+    latest = data;
+    info('state', 'ON-CHAIN OK | ' + data.campaign_id);
+    info('before', String(data.before.risk_score));
+    info('after', String(data.after.risk_score));
+    info('chainScore', data.chain.risk_score == null ? '-' : String(data.chain.risk_score));
+    info('beforeInfo', data.before.risk_level + ' | ' + data.csv_transactions + ' giao dich');
+    info('afterInfo', data.after.risk_level + ' | ' + data.hybrid_transactions + ' giao dich');
+    info('chainInfo', data.chain.status + ' | ' + data.chain.escrow_eth + ' ETH test escrow');
+    info('counts', 'Donated on-chain: ' + data.new_chain_donations + ' | Risk score goc ' + data.before.risk_score +
+      ' -> hybrid ' + data.after.risk_score + ' | model: khong thay doi');
+    const old = previousFingerprints[data.campaign_id];
+    info('newEvents', data.new_chain_donations + ' transaction event(s) verified.' +
+      (old && old !== data.fingerprint ? ' NEW chain donations detected since last check!' : ''));
+    previousFingerprints[data.campaign_id] = data.fingerprint;
+    const area = $('events');
+    area.textContent = '';
+    for (const d of data.donations.slice().reverse()) {
+      addTextRow(area, [d.block_number, short(d.donor), d.amount_eth, d.timestamp_utc, d.tx_hash]);
+    }
+    if (!data.donations.length) addTextRow(area, ['-', 'No donations on this campaign', '-', '-', '-']);
+    const ws = $('warnings');
+    ws.textContent = '';
+    for (const warning of data.warnings) {
+      const li = document.createElement('li');
+      li.textContent = warning;
+      ws.appendChild(li);
+    }
+    updateButton();
+  }
+  async function refresh() {
+    if (fetching) return;
+    fetching = true;
+    $('refresh').disabled = true;
+    info('state', 'Dang doc Hardhat + AI...');
+    const id = $('cid').value.trim().toUpperCase();
+    try {
+      if (!/^C[0-9]{3,}$/.test(id)) throw Error('Ma chien dich phai co dang C001');
+      const r = await fetch(BASE + '/blockchain/hybrid-preview/' + encodeURIComponent(id), {cache: 'no-store'});
+      render(await parseResponse(r));
+    } catch (e) {
+      latest = null;
+      $('state').textContent = 'Loi ket noi: ' + errText(e) + ' | Thu mo http://127.0.0.1:8000/blockchain/hybrid-preview/' + id;
+      updateButton();
+    } finally {
+      fetching = false;
+      $('refresh').disabled = false;
+    }
+  }
+  async function commit() {
+    if (!latest || $('commit').disabled) return;
+    const score = latest.after.risk_score;
+    const msg = 'Gui diem HYBRID ' + score + ' cho ' + latest.campaign_id +
+      ' len Hardhat? Neu >80, contract co the FROZEN vinh vien. Tiep tuc?';
+    if (!confirm(msg)) return;
+    $('commit').disabled = true;
+    info('commitMessage', 'Dang cho Oracle xac nhan...');
+    try {
+      const result = await parseResponse(await fetch(BASE + '/blockchain/hybrid-commit', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({campaign_id: latest.campaign_id,
+          fingerprint: latest.fingerprint, expected_score: score,
+          confirmed: true, acknowledge_limitations: true}),
+      }));
+      info('commitMessage', result.tx_hash ?
+        'Oracle tx: ' + result.tx_hash + ' | On-chain: ' + result.onchain_status +
+        ' (' + result.onchain_score + ')' : 'No new tx: ' + result.skip_reason);
+      await refresh();
+    } catch (e) { info('commitMessage', 'Oracle chua ghi: ' + errText(e)); }
+    updateButton();
+  }
+  info('state', 'JavaScript da chay - dang ket noi API...');
+  $('refresh').addEventListener('click', refresh);
+  $('commit').addEventListener('click', commit);
+  $('ack').addEventListener('change', updateButton);
+  $('cid').addEventListener('change', () => { latest = null; updateButton(); refresh(); });
+  setInterval(() => { if ($('auto').checked) refresh(); }, 12000);
+  refresh();
+})();
+
+</script></body></html>

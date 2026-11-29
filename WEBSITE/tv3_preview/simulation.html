@@ -1,0 +1,70 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrowdTrust – Mô phỏng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/simulation.css">
+<link rel="stylesheet" href="css/chain.css">
+<style>#btnWrite{display:none!important}</style></head>
+<body>
+<div class="page u77"><div class="u78">
+<div class="u79"><div class="u4"><div class="u5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7AA7FF" stroke-width="2.2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></div><span class="u80">CROWDTRUST</span></div><nav class="u81"><a href="index.html" class="u82">CHIẾN DỊCH</a><a href="graph.html" class="u82">ĐỒ THỊ VÍ</a><a href="alerts.html" class="u82">CẢNH BÁO</a><a href="simulation.html" class="u83">MÔ PHỎNG</a><a href="api.html" class="u82">API</a></nav><div class="u10"><span class="u84">● Hardhat · Local</span><button id="walletConnect" type="button" class="pb">Kết nối MetaMask</button></div></div>
+<div class="s-head">
+<div><div class="m">Trang chủ / Mô phỏng</div><h1 class="s-title">Bảng điều khiển mô phỏng</h1><div class="s-sub">Dùng cho buổi chấm điểm: giả lập cụm ví thông đồng và xem AI chấm lại điểm rủi ro.</div><div id="modeBadge" class="s-mode" hidden></div></div>
+<div class="s-btns"><button id="btnReset" class="sb" type="button">Làm mới / đặt lại mock</button><button id="btnRun" class="pb" type="button">▶ Chạy mô phỏng</button></div>
+</div>
+<div class="s-cards">
+<div class="c s-card on"><span class="bd blu">ĐANG CHỌN</span><div class="h" style="margin-top:10px">Wash Trading (Sybil Attack)</div><p>1 ví mẹ chia vốn cho nhiều ví con, các ví con cùng donate để tạo FOMO giả.</p><span class="bd red">Kỳ vọng: HIGH · nếu ghi điểm > 80</span></div>
+<div class="c s-card off"><span class="bd g-gray" style="background:#F3F4F6;color:#374151">Kịch bản 2 · chưa có API</span><div class="h" style="margin-top:10px">Spammer / Scammer</div><p>Ví tạo nhiều dự án thất bại hoặc nhận tiền từ ví blacklist.</p><span class="bd amb">Kỳ vọng: yêu cầu KYC</span></div>
+<div class="c s-card off"><span class="bd g-gray" style="background:#F3F4F6;color:#374151">Kịch bản 3 · chưa có API</span><div class="h" style="margin-top:10px">Chiến dịch sạch</div><p>Các ví đóng góp độc lập, thời gian phân bổ tự nhiên.</p><span class="bd grn">Kỳ vọng: LOW</span></div>
+</div>
+<div class="s-main">
+<div class="c">
+<div class="h">Chiến dịch mục tiêu</div>
+<label for="campaignSelect" class="m" style="display:block;margin-top:12px">Chọn chiến dịch để tấn công thử</label>
+<select id="campaignSelect" class="s-select"></select>
+<div id="tgtInfo" class="m" style="font-size:13px">–</div>
+<label for="nWallets" class="m" style="display:block;margin-top:14px">Số ví con tham gia tấn công (3–50)</label>
+<input id="nWallets" class="s-select" type="number" min="3" max="50" value="10">
+<div class="m" style="margin-top:12px;line-height:1.5">Gọi <b>POST /simulate/sybil</b> để tính điểm trên dữ liệu giả trong bộ nhớ. Sau đó có thể ghi kết quả API bằng ví Oracle trên Hardhat local. FROZEN không thể mở khóa.</div>
+</div>
+<div class="s-col">
+<div class="c">
+<div class="h">Tiến trình xử lý</div>
+<div class="s-steps">
+<div class="s-step" id="step1"><div class="s-dot">1</div><div class="s-stt">Tạo dữ liệu mô phỏng</div><div class="m" id="step1d">Chờ chạy</div></div>
+<div class="s-step" id="step2"><div class="s-dot">2</div><div class="s-stt">AI quét đồ thị</div><div class="m" id="step2d">Chờ chạy</div></div>
+<div class="s-step" id="step3"><div class="s-dot">3</div><div class="s-stt">Oracle ghi điểm</div><div class="m" id="step3d">Chờ chạy</div></div>
+<div class="s-step" id="step4"><div class="s-dot">4</div><div class="s-stt">Đọc trạng thái Contract</div><div class="m" id="step4d">Chờ chạy</div></div>
+</div>
+<div class="s-bar"><div class="s-barfill" id="bar"></div></div>
+</div>
+<div class="s-two">
+<div class="s-log"><div class="s-log-h">NHẬT KÝ TRỰC TIẾP</div><div id="log"></div></div>
+<div class="c">
+<div class="h">Kết quả: trước và sau</div>
+<div class="s-ba">
+<div class="s-box"><div class="m">Trước</div><div class="s-num" id="rsBefore">–</div><span id="rsBeforeBadge"></span></div>
+<div style="font-size:22px;color:var(--blue);font-weight:700">→</div>
+<div class="s-box"><div class="m">Sau</div><div class="s-num" id="rsAfter">–</div><span id="rsAfterBadge"></span></div>
+</div>
+<div class="m" id="chainBefore"></div><div class="m" id="chainAfter"></div><button id="btnWrite" type="button" class="pb" hidden>Ghi điểm mô phỏng lên chuỗi (Oracle)</button><div class="s-msg" id="rsMsg">Chưa chạy mô phỏng.</div>
+<div class="s-links" id="rsLinks" hidden><a id="lnkGraph" class="pb" href="graph.html">Xem đồ thị dữ liệu gốc</a><a id="lnkDetail" class="sb" href="detail.html">Chi tiết chiến dịch</a><a class="sb" href="alerts.html">Xem cảnh báo</a></div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/chain.js"></script>
+<script src="js/wallet-bar.js"></script>
+<script src="js/simulation.js"></script>
+</body>
+</html>

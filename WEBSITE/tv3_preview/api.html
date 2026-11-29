@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrowdTrust – API & tích hợp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="page u77"><div class="u78">
+<div class="u79"><div class="u4"><div class="u5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7AA7FF" stroke-width="2.2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></div><span class="u80">CROWDTRUST</span></div><nav class="u81"><a href="index.html" class="u82">CHIẾN DỊCH</a><a href="graph.html" class="u82">ĐỒ THỊ VÍ</a><a href="alerts.html" class="u82">CẢNH BÁO</a><a href="simulation.html" class="u82">MÔ PHỎNG</a><a href="api.html" class="u83">API</a></nav><div class="u10"><span class="u84">● Ganache · Local</span><button class="pb">Kết nối MetaMask</button></div></div>
+<div class="u85">
+<div><div class="m">Trang chủ / API</div><h1 class="u86">API &amp; tích hợp hệ thống</h1><div class="m u185">Hợp đồng dữ liệu giữa 3 nhánh: AI Engine, Smart Contract và Giao diện.</div></div>
+<button class="pb">Tải OpenAPI (JSON)</button></div>
+
+<div class="c u186">
+<div class="u187"><b>Frontend</b><div class="m">Ethers.js · Người 3</div></div><b class="u96">⇄</b>
+<div class="u187"><b>FastAPI + AI</b><div class="m">Scikit-learn · Người 1</div></div><b class="u96">→</b>
+<div class="u187"><b>Web3.py (Oracle)</b><div class="m">Người 1 + 2</div></div><b class="u96">→</b>
+<div class="u187"><b>Smart Contract</b><div class="m">Solidity · Người 2</div></div></div>
+
+<div class="u188">
+<div class="c u189"><div class="h u107">REST API (FastAPI · localhost:8000)</div><div class="u190">
+<div class="row u191"><span>Method</span><span>Đường dẫn</span><span>Mô tả</span><span>Dùng ở</span></div>
+<div class="row u192"><span class="bd blu">POST</span><b>/predict</b><span>Oracle lấy RiskScore cho 1 chiến dịch</span><span>Oracle</span></div>
+<div class="row u192"><span class="bd grn">GET</span><b>/graph/{campaign_id}</b><span>Nodes và edges cho Vis.js</span><span>Đồ thị ví</span></div>
+<div class="row u194"><span class="bd blu">POST</span><b>/simulate/sybil</b><span>Mô phỏng tấn công, trả điểm trước và sau</span><span>Mô phỏng</span></div>
+</div></div>
+
+<div class="c"><div class="h u195">POST /predict</div>
+<div class="m u107">Request</div>
+<pre class="u196">{
+  "campaign_id": "C012"
+}</pre>
+<div class="m u107">Response 200</div>
+<pre class="u197">{
+  "campaign_id": "C012",
+  "risk_score": 92,
+  "risk_level": "HIGH",
+  "suspicious_wallets": ["0x7be10c4d", "0x91ac03de"],
+  "computed_at": "2026-02-01T10:00:00"
+}</pre></div>
+</div>
+
+<div class="u188">
+<div class="c"><div class="h u107">Smart Contract (Crowdfunding.sol)</div>
+<div class="row u198"><span>Hàm</span><span>Gọi bởi</span><span>Ghi chú</span></div>
+<div class="row u199"><b>createCampaign()</b><span>Người tạo</span><span>Tạo chiến dịch mới</span></div>
+<div class="row u199"><b>donate(id)</b><span>MetaMask</span><span>Payable, giữ tiền Escrow</span></div>
+<div class="row u199"><b>updateRiskScore(id, s)</b><span>Oracle</span><span>s &gt; 80 → tự khóa rút tiền</span></div>
+<div class="row u200"><b>withdraw(id)</b><span>Người tạo</span><span>Revert nếu riskScore &gt; 80</span></div>
+<div class="u201"><span class="bd blu">Donated</span><span class="bd blu">RiskScoreUpdated</span><span class="bd red">ScamAlert</span></div></div>
+
+<div class="c"><div class="h u147">Trạng thái dịch vụ</div>
+<div class="row u111"><span><b>FastAPI</b><div class="m">localhost:8000</div></span><span class="bd grn">● Online</span></div>
+<div class="row u111"><span><b>Ganache RPC</b><div class="m">localhost:8545 · chain 1337</div></span><span class="bd grn">● Online</span></div>
+<div class="row u111"><span><b>Contract</b><div class="m">0x5FbD…0aa3</div></span><span class="bd grn">Đã deploy</span></div>
+<div class="row u112"><span><b>Oracle ví</b><div class="m">0xf39F…2266</div></span><span class="bd amb">Số dư thấp</span></div></div>
+</div>
+</div></div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+/* home.css – phần động của index.html (danh sách chiến dịch, đồ thị mini). Dùng chung biến màu và .bd/.sb từ style.css */
+.h-mode{display:inline-block;margin:16px 0 0;font-size:12px;font-weight:600;padding:6px 10px;border-radius:99px}
+.h-mode.ok{background:#E6F4EA;color:#14612D}
+.h-mode.warn{background:#FFF3E0;color:#8A4B00}
+.h-mode[hidden]{display:none}
+.h-row{display:grid;grid-template-columns:2.2fr 1.4fr .8fr 1.5fr;gap:12px;align-items:center;padding:16px 0;border-bottom:1px solid #E6EDF7;color:var(--navy)}
+.h-row:last-child{border-bottom:0}
+.h-title{font-weight:600;font-size:15px}
+.h-sub{font-size:12px;color:var(--muted);margin-top:4px}
+.h-track{height:8px;border-radius:4px;background:#E6EDF7}
+.h-fill{height:8px;border-radius:4px;background:var(--blue)}
+.h-prog{font-size:12px;color:var(--muted);margin-top:6px}
+.h-score{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.h-score.red{background:#FDECEC;color:#B71C1C}
+.h-score.amb{background:#FFF3E0;color:#8A4B00}
+.h-score.grn{background:#E6F4EA;color:#14612D}
+.h-state{padding:28px 0;text-align:center;color:var(--muted);font-size:14px}
+.h-note{margin-top:12px;font-size:12px;color:var(--muted)}
+.h-gp-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.h-legend{display:flex;gap:16px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.h-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.h-gp{background:#FAFAFA;border-radius:8px;margin-top:14px;padding:8px;min-height:120px}
+.h-gp svg{display:block;width:100%;height:auto;max-height:420px}
+.h-stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--muted)}
+.h-stats b{color:var(--navy)}
+.h-link{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;color:var(--blue)}

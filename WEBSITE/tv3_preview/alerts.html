@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrowdTrust – Cảnh báo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/alerts.css">
+<link rel="stylesheet" href="css/chain.css">
+</head>
+<body>
+<div class="page u77"><div class="u78">
+<div class="u79"><div class="u4"><div class="u5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7AA7FF" stroke-width="2.2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></div><span class="u80">CROWDTRUST</span></div><nav class="u81"><a href="index.html" class="u82">CHIẾN DỊCH</a><a href="graph.html" class="u82">ĐỒ THỊ VÍ</a><a href="alerts.html" class="u83">CẢNH BÁO</a><a href="simulation.html" class="u82">MÔ PHỎNG</a><a href="api.html" class="u82">API</a></nav><div class="u10"><span class="u84">● Hardhat · Local</span><button id="walletConnect" type="button" class="pb">Kết nối MetaMask</button></div></div>
+<div class="a-head">
+<div><div class="m">Trang chủ / Cảnh báo</div><h1 class="a-title">Trung tâm cảnh báo rủi ro</h1><div id="modeBadge" class="a-mode" hidden></div></div>
+<button id="btnRefresh" class="pb" type="button">Làm mới</button>
+</div>
+<div class="a-stats">
+<div class="c"><div class="a-stat-l">Cảnh báo on-chain (KYC + khóa)</div><div class="a-stat-v" id="stAlerts">–</div></div>
+<div class="c"><div class="a-stat-l">FROZEN · khóa rút tiền</div><div class="a-stat-v red" id="stHigh">–</div></div>
+<div class="c"><div class="a-stat-l">KYC_REQUIRED · yêu cầu KYC</div><div class="a-stat-v amb" id="stMed">–</div></div>
+<div class="c"><div class="a-stat-l">NORMAL · on-chain</div><div class="a-stat-v grn" id="stLow">–</div></div>
+</div>
+<div class="a-chips" id="filters" role="group" aria-label="Lọc theo trạng thái hoặc dự báo">
+<button type="button" class="chip on" data-filter="all" data-label="Tất cả">Tất cả</button>
+<button type="button" class="chip" data-filter="HIGH" data-label="HIGH">HIGH</button>
+<button type="button" class="chip" data-filter="MEDIUM" data-label="MEDIUM">MEDIUM</button>
+<button type="button" class="chip" data-filter="LOW" data-label="LOW">LOW</button>
+</div>
+<div class="a-main">
+<div class="c a-scroll">
+<div class="a-th a-grid"><span>Mức</span><span>Chiến dịch / Lý do</span><span>Điểm</span><span>Nguồn / thời gian</span></div>
+<div id="alertRows"><div class="a-state">Đang tải…</div></div>
+<div id="listNote" class="a-note"></div>
+</div>
+<div class="c">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="h" id="dTitle">Chi tiết</div><span id="dBadge" class="bd"></span></div>
+<div id="dName" class="m" style="margin-top:4px;font-size:13px"></div>
+<div class="a-dscore"><b id="dScore">–</b><span class="m" style="font-size:14px">/ 100</span></div>
+<div id="dNote" class="m" style="font-size:13px"></div>
+<div class="a-sec">Ví nghi vấn (API hoặc sự kiện Oracle)</div>
+<div id="dWallets"></div>
+<div class="a-sec">Trạng thái thực tế trên chuỗi</div>
+<div class="a-steps" id="dSteps"></div>
+<div class="a-sec">Lịch sử sự kiện Blockchain</div><div id="dEvents"></div>
+<div class="a-actions"><a id="dLink" class="pb" href="graph.html">Xem đồ thị ví</a><button id="btnRescore" class="sb" type="button">Chấm lại API</button></div>
+<div id="dMsg" class="m" style="margin-top:10px"></div>
+</div>
+</div>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/chain.js"></script>
+<script src="js/wallet-bar.js"></script>
+<script src="js/alerts.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrowdTrust – Trang chủ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+<div class="page u1">
+<div class="u2">
+
+<!-- NAV -->
+<div class="u3">
+<div class="u4">
+<div class="u5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7AA7FF" stroke-width="2.2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></div>
+<span class="u6">CROWDTRUST</span>
+</div>
+<nav class="u7">
+<a href="index.html" class="u8">CHIẾN DỊCH</a><a href="graph.html" class="u9">ĐỒ THỊ VÍ</a><a href="alerts.html" class="u9">CẢNH BÁO</a><a href="simulation.html" class="u9">MÔ PHỎNG</a><a href="api.html" class="u9">API</a>
+</nav>
+<div class="u10">
+<span class="u11" id="networkBadge">Ch&#432;a k&#7871;t n&#7889;i v&#237;</span>
+<button class="u13" type="button" id="connectMetaMask">Kết nối MetaMask</button>
+</div>
+</div>
+
+<!-- HERO -->
+
+
+<!-- STATS -->
+<div class="u14">
+<div>
+<h1 class="u15">CROWDTRUST EXPLORER <br><span zn_id="157" class="u16">Đánh giá độ tin cậy gọi vốn cộng đồng</span></h1>
+<div class="u17">
+<label for="q" class="u18">Tìm kiếm</label>
+<input id="q" placeholder="Nhập địa chỉ ví, tx hash, mã chiến dịch, tên dự án..." class="u19">
+<button aria-label="Tìm kiếm" class="u20"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+</div>
+
+</div>
+<!-- Simulation banner -->
+
+</div><div id="modeBadge" class="h-mode" hidden></div><div class="u21">
+<div class="u22"><div class="u23">Tổng chiến dịch</div><div class="u24" id="stTotal">128</div><div class="u25">T&#7915; d&#7919; li&#7879;u AI, kh&#244;ng ph&#7843;i block m&#7899;i nh&#7845;t</div></div>
+<div class="u22"><div class="u23">T&#7893;ng v&#7889;n minh h&#7885;a (kh&#244;ng ph&#7843;i s&#7889; d&#432; on-chain)</div><div class="u24">482,5 ETH</div><div class="u25">Th&#7889;ng k&#234; giao di&#7879;n, ch&#432;a x&#225;c minh on-chain</div></div>
+<div class="u22"><div class="u23">Chi&#7871;n d&#7883;ch AI x&#7871;p HIGH (CSV)</div><div class="u26" id="stLocked">7</div><div class="u27">Điểm rủi ro &gt; 80</div></div>
+<div class="u22"><div class="u23">Ví nghi vấn phát hiện</div><div class="u24" id="stSuspects">12</div><div class="u25">T&#7893;ng t&#7915; m&#244; h&#236;nh AI (CSV)</div></div>
+</div>
+
+<h2 class="u28">D&#7919; li&#7879;u AI v&#224; th&#7917; giao d&#7883;ch Hardhat</h2>
+
+<!-- CAMPAIGN LIST + ALERTS -->
+<div class="u29">
+<div class="u30">
+<div class="u31"><div class="u32">Chiến dịch gọi vốn</div><a href="#" class="u33">Xem tất cả</a></div>
+<div class="u34">
+<div class="u35"><span>Chiến dịch / Người tạo</span><span>Tiến độ</span><span>Rủi ro</span><span>Trạng thái</span></div>
+<div id="campaignRows"><div class="h-state">Đang tải…</div></div>
+<div id="listNote" class="h-note"></div>
+</div>
+</div>
+
+<div class="u52">
+<div class="u53">S&#7921; ki&#7879;n minh h&#7885;a <span class="u54">kh&#244;ng tr&#7921;c ti&#7871;p</span></div>
+<div class="u55">
+<div class="u56"><b class="u57">ScamAlert</b> #001<div class="u58">tx 7d6f1…af90 · vừa xong</div></div>
+<div class="u56"><b>RiskScoreUpdated</b> #001 → 92<div class="u58">tx 4b13e…1112 · 3 giây trước</div></div>
+<div class="u56"><b>RiskScoreUpdated</b> #002 → 67<div class="u58">tx f0ef1…2c84 · 1 phút trước</div></div>
+<div class="u59"><b>Donated</b> 0,5 ETH → #003<div class="u58">tx f1bd6…029a · 2 phút trước</div></div>
+</div>
+</div>
+</div>
+
+<!-- GRAPH + DONATE -->
+<div class="u60">
+<div class="u52">
+<div class="h-gp-head"><div class="u32" id="gpTitle">Đồ thị ví</div>
+<div class="h-legend"><span><i class="h-dot" style="background:#D32F2F"></i>Ví nghi vấn</span><span><i class="h-dot" style="background:#F59E0B"></i>Ví đen</span><span><i class="h-dot" style="background:#6B7280"></i>Ví bình thường</span><span><i class="h-dot" style="background:#155EEF"></i>Chiến dịch</span></div></div>
+<div id="gpBox" class="h-gp"></div>
+<div class="h-stats" id="gpStats"></div>
+<a class="h-link" id="gpLink" href="graph.html">Xem đồ thị đầy đủ →</a>
+</div>
+
+<div class="u67">
+<div class="u52">
+<div class="u32">Đóng góp thử</div>
+<label for="donateCampaignId" class="u69">M&#227; chi&#7871;n d&#7883;ch tr&#234;n Hardhat (m&#7863;c &#273;&#7883;nh C001)</label>
+<input id="donateCampaignId" value="C001" class="u70" maxlength="20">
+<label for="amt" class="u69">Số tiền (ETH)</label>
+<input id="amt" value="0,01" class="u70">
+<button class="u71" id="donateMetaMask" type="button">Donate b&#7857;ng MetaMask</button>
+<div id="walletStatus" role="status" style="margin-top:10px;font-size:13px;overflow-wrap:anywhere">Ch&#432;a k&#7871;t n&#7889;i v&#237;. Ch&#7881; d&#249;ng v&#237; test Hardhat.</div>
+<div id="donateStatus" role="status" aria-live="polite" style="margin-top:8px;font-size:13px;overflow-wrap:anywhere"></div>
+</div>
+<div class="u52">
+<div class="u53"><span id="rkTitle">Điểm rủi ro</span> <span class="u54">AI Engine</span></div>
+<div class="u72"><span class="u73" id="rkScore">–</span><span class="u9">/ 100</span></div>
+<div class="u74"><div class="u75" id="rkMarker"></div></div>
+<div class="u76" id="rkNote"></div>
+</div>
+</div>
+</div>
+
+
+</div>
+</div>
+<script src="js/mock-data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/wallet-layout.js"></script>
+<script src="js/home.js"></script>
+<script src="js/metamask-hardhat.js"></script>
+</body>
+</html>

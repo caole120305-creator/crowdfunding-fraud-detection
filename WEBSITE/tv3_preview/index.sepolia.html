@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CrowdTrust - demo Sepolia Testnet: theo doi Smart Contract, ket noi MetaMask va Donate SepETH.">
+  <title>CrowdTrust | Ethereum Sepolia</title>
+  <style>
+    :root{color-scheme:light;--navy:#0a2448;--navy2:#123967;--blue:#2563eb;--bg:#f5f8fc;--ink:#17243c;--muted:#5b6c84;--line:#dfe7f1;--success:#047857;--danger:#bd2c3e;--warning:#9b6200}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+    a{color:var(--blue);overflow-wrap:anywhere}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.53}
+    .wrap{max-width:1150px;margin:auto;padding:0 18px}.nav{background:#081b34;color:#fff}.nav-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;flex-wrap:wrap}
+    .logo{font-weight:800;font-size:19px;letter-spacing:.035em}.logo span{color:#79adff}.nav-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.nav a{color:#d7e7ff;text-decoration:none;font-size:13px}
+    .badge{display:inline-flex;gap:5px;align-items:center;border:1px solid #a3c5ff;border-radius:999px;padding:5px 10px;background:#e7f0ff;color:#124d98;font-size:12px;font-weight:750}
+    .badge.dark{background:#193858;color:#d5e6ff;border-color:#41668e}.pill{display:inline-block;padding:4px 9px;border-radius:999px;background:#e6edf5;color:#4e6078;font-weight:750;font-size:12px}
+    .pill.normal{background:#dcfce7;color:#166534}.pill.frozen{background:#fee2e2;color:#991b1b}.pill.kyc{background:#fff3cd;color:#8a5a00}.pill.unscored{background:#edf1f6;color:#475569}
+    .btn{border:0;background:var(--blue);color:#fff;padding:11px 16px;border-radius:10px;font-weight:720}.btn:hover:not(:disabled){background:#1d4ed8}.btn.ghost{background:#eaf1fb;color:#1b519c;border:1px solid #c8d9f2}.btn.dark{background:#254c7d;color:#fff;border:1px solid #5776a0}
+    .hero{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:30px 0 36px}.hero h1{font-size:clamp(24px,4vw,38px);line-height:1.22;margin:10px 0}.hero p{margin:0;color:#c9dcf5;max-width:780px}.hero .eyebrow{font-size:12px;letter-spacing:.12em;font-weight:750;color:#8eb9ff}
+    main{padding:24px 0 60px}.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,1fr);gap:20px}.panel{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 8px 20px rgba(20,60,115,.04);padding:21px;min-width:0}
+    .panel h2{font-size:18px;margin:0 0 12px}.panel h3{font-size:15px;margin:10px 0}.panel p{color:var(--muted);margin:5px 0 12px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+    .meta{color:var(--muted);font-size:13px}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;overflow-wrap:anywhere}.sep{border:0;border-top:1px solid var(--line);margin:17px 0}
+    .state{padding:12px 14px;background:#edf5ff;border:1px solid #d4e6fb;border-radius:9px;color:#20538d;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.state.err{background:#fff1f2;border-color:#fecdd3;color:#9f1239}.state.ok{background:#ecfdf5;border-color:#bbf7d0;color:#166534}
+    .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:17px 0 22px}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px}.stat .value{font-size:23px;font-weight:800;margin:4px 0}.stat .sub{font-size:12px;color:var(--muted)}
+    .table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;min-width:520px}th{font-size:12px;color:var(--muted);font-weight:700;background:#f8fafc}th,td{padding:13px 9px;border-bottom:1px solid #edf1f6}td{font-size:13px}td strong{font-size:14px}
+    label{display:block;color:#34445e;font-weight:690;font-size:13px;margin-bottom:6px}.form{display:grid;gap:13px}.form input,.form select{width:100%;border:1px solid #cad8e9;border-radius:9px;padding:11px 12px;background:white;color:#13223a}.form input:focus,.form select:focus{outline:2px solid #93b5fa;outline-offset:1px}
+    .actions{display:flex;gap:9px;flex-wrap:wrap}.explorer{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.proof{padding:12px;border:1px solid #dce8f8;background:#f6faff;border-radius:11px}.note{background:#fff8e9;border:1px solid #f1deb4;border-radius:10px;padding:12px;color:#835509;font-size:13px}
+    .help{font-size:12px;color:var(--muted)}.footer{padding:20px;text-align:center;color:var(--muted);font-size:12px}.linkbutton{display:inline-block;text-decoration:none;border-radius:8px;border:1px solid #c8d9f2;background:#ecf4ff;padding:8px 10px;font-weight:650;font-size:12px}
+    @media(max-width:790px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.nav-in{align-items:flex-start}}
+    @media(max-width:480px){.cards{grid-template-columns:1fr}.panel{padding:15px}.hero{padding:24px 0}}
+  </style>
+</head>
+<body>
+  <header class="nav"><div class="wrap nav-in">
+    <div class="logo"><span>◈</span> CROWDTRUST <span class="badge dark">SEPOLIA TESTNET</span></div>
+    <div class="nav-actions"><a href="index.html">← Bản Hardhat Local</a><a href="hybrid_demo.html">AI Hybrid (Hardhat)</a><button type="button" class="btn dark" id="connectMetaMask">Kết nối MetaMask</button></div>
+  </div></header>
+  <section class="hero"><div class="wrap"><div class="eyebrow">BLOCKCHAIN CÔNG KHAI · CHAIN ID 11155111</div><h1>CrowdTrust trên Ethereum Sepolia</h1><p>Xem trạng thái Smart Contract trực tiếp, Donate SepETH thử nghiệm bằng MetaMask và mở giao dịch trên Etherscan. Dữ liệu ở đây là trạng thái on-chain Sepolia, không phải điểm Hybrid Hardhat.</p></div></section>
+  <main class="wrap">
+    <div class="section-head"><span id="networkBadge" class="badge">Đang kiểm tra mạng…</span><div class="actions"><a class="linkbutton" id="contractLink" target="_blank" rel="noopener noreferrer" href="https://sepolia.etherscan.io/address/0xCEbD911c0491000C288Cf8De8c5120560Cc800a3">Xem contract trên Etherscan ↗</a><button type="button" class="btn ghost" id="refreshChain">Làm mới dữ liệu</button></div></div>
+    <div class="state" id="walletStatus" role="status" aria-live="polite">Bấm Kết nối MetaMask để chuyển sang Sepolia và tải dữ liệu on-chain.</div>
+    <div class="cards">
+      <div class="stat"><div class="meta">Hợp đồng đã triển khai</div><div class="value" id="stContracts">1</div><div class="sub">Crowdfunding.sol · Sepolia</div></div>
+      <div class="stat"><div class="meta">Chiến dịch được theo dõi</div><div class="value" id="stCampaigns">3</div><div class="sub">C001 · C002 · C004</div></div>
+      <div class="stat"><div class="meta">Trạng thái FROZEN on-chain</div><div class="value" id="stFrozen">—</div><div class="sub">Đọc từ Smart Contract Sepolia</div></div>
+    </div>
+    <div class="grid">
+      <section class="panel">
+        <div class="section-head"><h2>Chiến dịch trên Sepolia</h2><span class="pill" id="blockLabel">Chưa tải block</span></div>
+        <p>Điểm và trạng thái bên dưới được truy vấn trực tiếp từ hợp đồng, không lấy từ CSV hoặc mô phỏng giao diện.</p>
+        <div class="table-wrap"><table><thead><tr><th>Chiến dịch</th><th>Điểm on-chain</th><th>Trạng thái</th><th>Escrow (SepETH)</th></tr></thead><tbody id="campaignRows"><tr><td colspan="4" class="meta">Kết nối MetaMask để xem trạng thái thực tế.</td></tr></tbody></table></div>
+        <p id="lastRefreshed" class="help"></p>
+        <hr class="sep">
+        <h3>Bằng chứng Oracle đã ghi điểm AI cho C004</h3>
+        <div class="proof"><div><strong>AI (CSV gốc) → Oracle → Sepolia Smart Contract</strong></div><div class="meta">Oracle đã ghi điểm 98 (HIGH) cho C004 tại block #12235093. Kiểm tra lại trạng thái FROZEN bằng bảng phía trên.</div>
+          <div class="explorer" style="margin-top:10px"><a href="https://sepolia.etherscan.io/tx/0x4448630df39e19647e383093e6c3fc38913a092a08990d295f9f3e1caba38a51" target="_blank" rel="noopener noreferrer">Mở giao dịch Oracle trên Etherscan ↗</a></div>
+          <div class="mono" style="margin-top:5px">0x4448630df39e19647e383093e6c3fc38913a092a08990d295f9f3e1caba38a51</div>
+        </div>
+        <p class="help">Điểm AI này lấy từ bộ CSV của TV1 và được Oracle ghi lên Sepolia; chưa phải mô hình AI phân tích trực tiếp giao dịch Sepolia.</p>
+      </section>
+      <aside class="panel">
+        <h2>Donate bằng MetaMask · Sepolia</h2>
+        <p>Chỉ sử dụng SepoliaETH thử nghiệm. Hợp đồng sẽ giữ khoản Donate trong escrow.</p>
+        <form id="donateForm" class="form">
+          <div><label for="donateCampaignId">Chiến dịch</label><select id="donateCampaignId"><option value="C001">C001 · UNSCORED (nếu chưa cập nhật)</option><option value="C002">C002 · UNSCORED (nếu chưa cập nhật)</option></select></div>
+          <div><label for="amt">Số tiền (SepETH)</label><input type="text" id="amt" value="0.001" inputmode="decimal" autocomplete="off" aria-describedby="amountHelp"><div class="help" id="amountHelp">Mỗi giao dịch demo: lớn hơn 0 và không quá 0,02 SepETH.</div></div>
+          <button id="donateMetaMask" class="btn" type="submit" disabled>Donate trên Sepolia</button>
+        </form>
+        <div id="donateStatus" class="state" style="margin-top:13px" role="status" aria-live="polite">Kết nối MetaMask để Donate.</div>
+        <div id="latestTx" class="proof" style="margin-top:13px" hidden><strong>Giao dịch Donate</strong><div class="mono" id="latestTxHash"></div><a target="_blank" rel="noopener noreferrer" id="latestTxLink" href="#">Xem giao dịch trên Etherscan ↗</a></div>
+        <hr class="sep">
+        <h3>Địa chỉ Smart Contract</h3><div class="mono" id="contractAddress">0xCEbD911c0491000C288Cf8De8c5120560Cc800a3</div>
+        <div class="actions" style="margin-top:10px"><button class="btn ghost" id="copyContract" type="button">Sao chép địa chỉ</button><a class="linkbutton" href="index.html">Trở lại Hardhat Local</a></div>
+        <div class="note" style="margin-top:17px"><strong>Lưu ý demo:</strong> bản web này chỉ đọc/Donate trên Sepolia; không gửi điểm AI lên Oracle. AI Hybrid và Auto Watcher đã kiểm chứng ở Hardhat Local, là một luồng độc lập.</div>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer">CrowdTrust · Ethereum Sepolia Testnet · SepETH không có giá trị tiền thật</footer>
+  <script src="js/metamask-sepolia.js" defer></script>
+</body>
+</html>
