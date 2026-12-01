@@ -1,0 +1,72 @@
+name: Publish CrowdTrust Sepolia demo
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'WEBSITE/index.sepolia.html'
+      - 'WEBSITE/js/metamask-sepolia.js'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Prepare public Sepolia-only site
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site/js
+          cp WEBSITE/index.sepolia.html _site/index.sepolia.html
+          cp WEBSITE/js/metamask-sepolia.js _site/js/metamask-sepolia.js
+          python3 - <<'PY'
+          from pathlib import Path
+
+          page = Path('_site/index.sepolia.html')
+          html = page.read_text(encoding='utf-8')
+          source = 'https://github.com/caole120305-creator/crowdfunding-fraud-detection/tree/main/WEBSITE'
+          replacements = {
+              '<a href="index.html">← Bản Hardhat Local</a><a href="hybrid_demo.html">AI Hybrid (Hardhat)</a>':
+                  f'<a href="{source}" target="_blank" rel="noopener noreferrer">Mã nguồn các bản demo ↗</a>',
+              '<a class="linkbutton" href="index.html">Trở lại Hardhat Local</a>':
+                  f'<a class="linkbutton" href="{source}" target="_blank" rel="noopener noreferrer">Xem bản Hardhat Local trên GitHub ↗</a>',
+          }
+          for old, new in replacements.items():
+              if old not in html:
+                  raise SystemExit('Website changed: expected navigation link is missing. Verify source before publishing.')
+              html = html.replace(old, new)
+          if 'js/metamask-sepolia.js' not in html:
+              raise SystemExit('Sepolia frontend script not found in HTML')
+          page.write_text(html, encoding='utf-8')
+          Path('_site/index.html').write_text(html, encoding='utf-8')
+          Path('_site/.nojekyll').touch()
+          print('Published only index.html, index.sepolia.html, and js/metamask-sepolia.js')
+          PY
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
